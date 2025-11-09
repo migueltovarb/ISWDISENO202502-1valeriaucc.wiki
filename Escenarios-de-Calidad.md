@@ -1,15 +1,15 @@
 Escenarios de Calidad del Sistema de Control de Acceso y Visitas
-## Escenarios de Calidad del Sistema
 
-| Nº | Atributo de calidad | Estímulo | Fuente | Ambiente | Respuesta esperada | Medida de éxito | Prioridad |
-|----|----------------------|----------|---------|-----------|--------------------|-----------------|------------|
-| 1 | Plataforma | Compilar y ejecutar el sistema | Desarrollador | Entorno de desarrollo | Proyecto ejecutado sin errores en Spring Boot 3.x | Cumplimiento total | Alta |
-| 2 | Rendimiento | Realizar consulta a la base de datos | Usuario autenticado | Carga normal (≤10k registros) | Consulta completada sin error | ≤ 1.5 s | Alta |
-| 3 | Arquitectura | Cargar componentes del sistema | Backend | Producción | Separación correcta entre vista, modelo y controlador | Estructura validada | Alta |
-| 4 | Interoperabilidad | Consumir endpoint REST desde frontend | Aplicación cliente | Conexión estable | Respuesta HTTP 200 OK con datos esperados | 100% endpoints operativos | Alta |
-| 5 | Seguridad | Usuario ingresa credenciales válidas | Usuario autenticado | Producción | Inicio de sesión exitoso con datos cifrados | Validación ≤ 2 s | Alta |
-| 6 | Seguridad | Enviar formulario con campos vacíos o datos inválidos | Usuario | Producción | Sistema rechaza envío y muestra error claro | ≤ 5% errores no detectados | Media |
-| 7 | Rendimiento | Usuario realiza múltiples solicitudes concurrentes (≤50) | Usuario autenticado | Carga media | Sistema responde a cada solicitud sin demora notable | Tiempo de respuesta ≤ 2 s | Alta |
-| 8 | Usabilidad | Usuario sin experiencia accede a la aplicación | Usuario nuevo | Producción | Usuario navega y comprende funciones básicas sin ayuda | Uso efectivo en ≤ 5 min | Media |
-| 9 | Usabilidad | Error durante proceso de registro o consulta | Sistema | Producción | Mensaje de error visible y comprensible | Claridad del mensaje validada | Media |
-| 10 | Documentación | Consultar documentación de API | Desarrollador | Entorno de desarrollo | Swagger o Postman accesible con rutas y ejemplos | Documentación completa disponible | Alta |
+
+| Nº | Atributo de calidad | Estímulo | Fuente | Ambiente | Respuesta esperada | Medida de éxito (incluye tiempo) | Prioridad |
+|----|---------------------|----------|--------|---------|--------------------|----------------------------------:|----------:|
+| 1 | Plataforma / Arranque | Compilar y arrancar la aplicación | Desarrollador / CI | Entorno de integración (build) | Proyecto compila y arranca correctamente bajo Spring Boot 3.x | Compilación + arranque completados y respuesta HTTP 200 en **≤ 2 min**; build sin errores. | Alta |
+| 2 | Rendimiento DB | Realizar consulta típica (búsqueda de ofertas) | Usuario autenticado | Carga normal (≤ 10k registros) | La consulta devuelve resultados correctos | Tiempo de respuesta de la consulta **≤ 1.5 s** (p. ej. 95º percentil). | Alta |
+| 3 | Arquitectura / Correctitud | Cargar vista que utiliza MVC (petición al backend) | Frontend | Entorno de pruebas o staging | Componentes respetan separación MVC y la vista carga datos | Revisión automática/manual confirma estructura; respuesta inicial del endpoint **≤ 1.5 s** | Alta |
+| 4 | REST / Interoperabilidad | Consumir endpoint REST (listar ofertas) | Aplicación cliente | Producción (conexión estable) | Endpoint devuelve payload correcto y estandarizado (200 OK) | Endpoint responde con HTTP 200 y payload válido en **≤ 1.5 s** | Alta |
+| 5 | Seguridad / Autenticación | Envío de credenciales (login) | Usuario | Producción (HTTPS) | Login exitoso si credenciales válidas; token/sesión segura | Validación y respuesta del login en **≤ 2 s**; contraseñas almacenadas con hash (bcrypt/argon2) verificado | Alta |
+| 6 | Validación de formularios | Envío de formulario con campos vacíos o inválidos | Usuario | Producción (cliente+servidor) | Formulario rechazado y se muestra mensaje de error claro | Validación cliente/servidor detecta errores y muestra mensajes en **≤ 0.5 s**; tasa de fallos por validación ≤ 5% | Media |
+| 7 | Rendimiento bajo concurrencia | 50 usuarios concurrentes realizando solicitudes estándar | Grupo de pruebas | Entorno de carga (staging) | Sistema mantiene tiempos aceptables y no degrada la UX | Tiempo de respuesta por solicitud **≤ 2 s** (media/95º percentil) con 50 usuarios concurrentes | Alta |
+| 8 | Usabilidad / Aprendizaje | Usuario sin experiencia navega por la interfaz | Usuario nuevo | Producción | Usuario completa tareas básicas (buscar oferta, ver detalle) sin ayuda | Usuario realiza tareas básicas correctamente en **≤ 5 min** (prueba con 2–3 usuarios) | Media |
+| 9 | Mensajes de error | Ocurre un fallo funcional (p. ej. validación, error servidor) | Sistema / Backend | Producción | Mostrar mensaje claro y útil con next steps | Mensaje visible para el usuario en **≤ 1 s** tras el evento; contenido revisado y comprensible en pruebas | Media |
+|10 | Documentación de API | Acceso a documentación (Swagger / Postman) | Desarrollador | Entorno de desarrollo / staging | Documentación disponible con rutas, parámetros y ejemplos | Página de Swagger devuelve 200 y carga en **≤ 2 s**; colección Postman exportada y actualizada | Alta |
