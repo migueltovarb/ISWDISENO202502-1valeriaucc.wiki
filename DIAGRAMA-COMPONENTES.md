@@ -1,1 +1,1 @@
-<img width="428" height="445" alt="image" src="https://github.com/user-attachments/assets/6e83089d-a461-4eaf-b149-0bb4d43c4392" />
+![DiagramaComponenteDiseño](https://github.com/user-attachments/assets/10c4952c-b632-4601-8fa5-54a2291a72f1)
