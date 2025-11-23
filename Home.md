@@ -68,7 +68,7 @@ bolsa_trabajo/
 
 4. **Previsualizar el build**
    ```bash
-   npm run preview -- --port 5174
+   npm run preview -- --port 3002
    ```
    Previsualización en: `http://localhost:3002/`
 
