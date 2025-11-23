@@ -70,7 +70,7 @@ bolsa_trabajo/
    ```bash
    npm run preview -- --port 5174
    ```
-   Previsualización en: `http://localhost:5174`
+   Previsualización en: `http://localhost:3002/`
 
 ## 📋 Funcionalidades Implementadas
 
