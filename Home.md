@@ -6,6 +6,8 @@ Sistema completo de gestión de ofertas laborales con backend en Spring Boot y f
 
 ## 🏗️ Estructura del Proyecto
 
+git: https://github.com/migueltovarb/ISWDISENO202502-1valeriaucc/tree/main/bolsa_trabajo
+
 ```
 bolsa_trabajo/
 ├── bolsa_trabajo/          # Backend (Spring Boot)
